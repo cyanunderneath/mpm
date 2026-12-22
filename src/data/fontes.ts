@@ -72,7 +72,7 @@ export const fontes = {
   },
   cartilha: {
     tipo: 'mpm',
-    nome: 'Cartilha — Escola: não deixe que o machismo comece aqui',
+    nome: 'Cartilha Escola: não deixe que o machismo comece aqui',
     data: '2025',
     url: 'https://drive.google.com/file/d/1ZAnMoi1QRPEoM-2yhZQG9gD8-alfASG1/view',
   },

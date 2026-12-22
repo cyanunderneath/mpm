@@ -2,40 +2,36 @@
 /**
  * Contatos institucionais do MPM, confirmados pelo movimento.
  * Não incluir CNPJ, endereço da sede nem nome do titular do Pix sem nova confirmação do MPM.
+ * O e-mail não tem link "mailto:" (abria o Outlook sem a pessoa pedir): fica visível, com botão de copiar.
  */
 import { site } from '../config';
+import CopiarEmail from './CopiarEmail.astro';
 
-// Quebra o e-mail antes do @ quando não couber na linha.
-const [usuarioEmail, dominioEmail] = site.email.split('@');
-
-const contatos = [
-  { tipo: 'E-mail', texto: site.email, href: `mailto:${site.email}`, quebra: [usuarioEmail, `@${dominioEmail}`] },
+const links = [
   { tipo: 'Instagram', texto: `@${site.instagram.usuario}`, href: site.instagram.perfil },
   { tipo: 'WhatsApp', texto: site.whatsapp.exibicao, href: `https://wa.me/${site.whatsapp.numero}` },
 ];
+
+const estiloContato = 'font-display text-xl leading-snug font-bold text-uva sm:text-2xl';
 ---
 
 <section id="contato" class="bg-girassol py-16 text-tinta sm:py-20" aria-labelledby="contato-titulo">
   <div class="moldura">
     <h2 id="contato-titulo" class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Fale com o MPM</h2>
     <ul class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-[1.7fr_1fr_1fr]">
+      <li class="border-t-2 border-uva pt-4">
+        <p class="rotulo">E-mail</p>
+        <CopiarEmail class="mt-2" classeEmail={estiloContato} />
+      </li>
       {
-        contatos.map((contato) => (
+        links.map((contato) => (
           <li class="border-t-2 border-uva pt-4">
             <p class="rotulo">{contato.tipo}</p>
             <a
-              class="mt-2 inline-block font-display text-xl leading-snug font-bold text-uva underline decoration-2 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-4 sm:text-2xl"
+              class:list={['mt-2 inline-block underline decoration-2 underline-offset-4 hover:decoration-4', estiloContato]}
               href={contato.href}
             >
-              {'quebra' in contato && contato.quebra ? (
-                <>
-                  {contato.quebra[0]}
-                  <wbr />
-                  {contato.quebra[1]}
-                </>
-              ) : (
-                contato.texto
-              )}
+              {contato.texto}
             </a>
           </li>
         ))

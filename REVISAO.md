@@ -1,6 +1,7 @@
 # Revisão do conteúdo com o MPM
 
 > Site publicado em https://v-rogana.github.io/mpm/ (branch `main`).
+> Protótipo para revisão em https://v-rogana.github.io/mpm/nova/ (branch `nova-versao`).
 
 Este site está em **modo revisão** (`modoRevisao: true` em `src/config.ts`). Nesse modo:
 
@@ -22,33 +23,36 @@ A lista central de fontes fica em `src/data/fontes.ts`; a de pendências, em `sr
 
 ## Pontos a confirmar
 
-1. **Banco de currículos:** qual a situação atual da iniciativa? O texto segue a publicação dos eixos no Instagram.
-2. **Logo em alta resolução** (SVG ou PNG grande). O site usa uma versão pequena tirada do modelo anterior.
-3. **Nome oficial:** a ata registrada traz o nome **Movimento Emancipacionista Popular da Mulher** (nome fantasia MPM). O site deve mencionar esse nome, por exemplo no rodapé?
+1. **Logo em alta resolução** (SVG ou PNG grande). O site usa uma versão pequena (160 px), tirada do modelo anterior. A foto do perfil no Instagram foi conferida, mas só existe em 150 px, menor que a atual.
+
+### Resolvidos em dez. 2026
+
+- **Banco de currículos:** fica sem detalhes por ora, com o texto da publicação dos eixos no Instagram.
+- **Nome oficial:** o nome registrado na ata não precisa aparecer no site.
 
 ## Ajustes finais do MPM: o que foi aplicado
 
 | Item | O que mudou |
 | --- | --- |
-| 1. Página inicial | No desktop, a foto coletiva agora começa depois da coluna de texto: os botões não cobrem mais ninguém. Testado de 1024 a 1920 px. A marcação sobre autorização de imagem saiu. |
-| 2. Diretoria executiva | Diretoria e conselho fiscal da gestão 2026–2028, com os nomes e cargos da ata. Nenhum outro dado da ata foi usado. |
+| 1. Página inicial | Abaixo de 1280 px a foto coletiva vem inteira embaixo do texto; acima disso, texto e foto ficam em colunas separadas, com respiro, e a foto não tem mais degradê na borda (ele apagava o rosto da Laura). Testado de 375 a 1920 px. |
+| 2. Diretoria executiva | Nomes e cargos conforme a lista enviada pelo MPM em dez. 2026 (nomes curtos), com conselho fiscal e suplentes. |
 | 3. Eixos | Um item só para “Atendimento jurídico e psicológico”. Convite e Pix com botão de copiar logo abaixo do fundo de amparo. Atividades artísticas e teatrais mantidas, com o convite para ver os encontros no Instagram. Banco de currículos mantido como no Instagram. |
-| 4. Campanha | Sem selo de fonte e sem abaixo-assinado. Botão amarelo “Construa a campanha com a gente”. A apresentação completa ficou num bloco separado, com botão próprio. |
-| 5. Projetos | Elas Fazem Acontecer: “Ver vídeos do projeto no Instagram” no lugar da inscrição. Pé na Escola: botão “Convide o MPM para sua escola” com link de e-mail comum (`mailto:`) e o endereço visível ao lado. |
-| 6. Materiais | Só a cartilha (“Cartilha — Escola: não deixe que o machismo comece aqui”) e os relatórios mensais, sem descrições. |
+| 4. Campanha | Sem selo de fonte. Abaixo-assinado em destaque, num painel com o botão amarelo “Assinar o abaixo-assinado”; “Construa a campanha com a gente” ao lado, como link simples. A apresentação completa saiu da página (vai para o site da campanha). |
+| 5. Projetos | Elas Fazem Acontecer: “Ver vídeos do projeto no Instagram” no lugar da inscrição. Pé na Escola: botão “Convide o MPM para sua escola” leva à seção de contato, com o e-mail visível ao lado. Nenhum link `mailto:` na página (ele abria o Outlook): o e-mail aparece com botão “Copiar e-mail”. |
+| 6. Materiais | Só a “Cartilha Escola: não deixe que o machismo comece aqui”. Os relatórios mensais foram para a área “Transparência”, no rodapé. |
 | 7. Participe | Título “Participe do movimento”. “Entre em contato conosco” leva à seção de contato. Pé na Escola com o texto sugerido. “Escrever uma proposta”. Doação pelo Pix sem titular nem CNPJ. |
 | 8. Trajetória | Linha do tempo fora do ar (veja “História guardada” abaixo). |
-| 9. Agenda | O quadro que juntava encontros, Instagram e relatórios saiu. A seção própria de agenda foi montada, mas depois ficou fora da página (veja abaixo). |
-| 10. Onde buscar ajuda | Seção reorganizada (saída rápida no topo, 190 em destaque, depois Ligue 180, Disque 181 e Benvinda, cada um com a instituição nomeada), mas depois ficou fora da página (veja abaixo). |
+| 9. Agenda | Seção e quadro fora da página. O componente continua guardado (veja abaixo). |
+| 10. Onde buscar ajuda | De volta à página (antes do contato) e ao menu (“Buscar ajuda”), a pedido do MPM. Saída rápida no topo, 190 em destaque, depois Ligue 180, Disque 181 (“Canal de denúncias da Polícia Civil de Minas Gerais”) e Benvinda (“De acordo com a Prefeitura de Belo Horizonte”). |
 | 11. Contato | Seção “Fale com o MPM” com e-mail, Instagram e WhatsApp. Sem CNPJ, endereço ou titular do Pix. |
 | 12. Geral | Nenhum selo “Fonte externa” ou “Do MPM” na página. |
 
-A pasta dos **relatórios mensais** no Google Drive está compartilhada como “qualquer pessoa com o link: leitor”. Visitantes só conseguem ver, não editar.
+A pasta dos **relatórios mensais** no Google Drive estava compartilhada como “qualquer pessoa com o link: leitor” na revisão de 06/12. Em 16/12 não foi possível conferir de novo pelo conector do Drive: confira em Compartilhar > Acesso geral.
 
 ## Decisões tomadas sem consulta (revise se discordar)
 
 - **Página única.** Todo o conteúdo está na página inicial, na ordem: abertura, quem somos, eixos, campanha, projetos, participe e contato.
-- **Agenda e “Onde buscar ajuda” fora da página**, por decisão da coordenação do site depois da revisão do MPM. Isso contraria os itens 9 e 10 do documento “Ajustes finais”, que pediam para manter as duas seções: confirme com o MPM. As duas estão prontas e guardadas (veja abaixo). A saída rápida saiu junto, porque ficava na seção de ajuda.
+- **Agenda fora da página**, a pedido do MPM. “Onde buscar ajuda” voltou à página na revisão de dez. 2026.
 - **Menos ícones.** Os ícones decorativos saíram dos eixos, do Participe e dos materiais. Ficaram só os que indicam uma ação: telefone nos botões de ligar, copiar no botão do Pix, saída na saída rápida e os do menu.
 - **Quem somos:** a primeira frase do texto já aprovado (“Somos um movimento de mulheres que luta pela garantia dos nossos direitos”) virou o destaque da seção, e o resto do texto ficou em duas colunas. Os conselhos ficaram ao lado, e a diretoria num painel próprio.
 - **Contato na cor girassol**, logo antes do rodapé, para ser fácil de achar.
@@ -57,6 +61,10 @@ A pasta dos **relatórios mensais** no Google Drive está compartilhada como “
 - **Foto da militante** estava espelhada no material original (a frase da camiseta aparecia invertida). O site mostra a foto desespelhada.
 
 ## Guardado para depois
+
+### Ideia para o futuro: correntes teóricas
+
+O MPM quer, mais adiante, uma parte explicando as correntes teóricas feministas do movimento. Ainda não há texto; quando houver, ele deve vir do próprio MPM.
 
 ### Agenda e Onde buscar ajuda
 

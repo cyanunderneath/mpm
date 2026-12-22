@@ -23,7 +23,9 @@ O site é **uma página só**. Páginas extras (“saiba mais”) podem existir,
 - Cores e fontes estão em `src/styles/global.css` (`@theme`). Não crie cores fora dessa paleta.
 - O título de cartaz (`.cartaz`) é o elemento de destaque. Use com moderação: hoje só na abertura e no bloco “Contribua”.
 - Poucos ícones: só onde indicam uma ação (ligar, copiar, sair, menu). Nas listas, use o traço girassol (`.lista-traco`); para rótulos curtos, `.rotulo`; para grifar poucas palavras, `.grifo`.
-- Guardados sem publicar: a seção “Onde buscar ajuda” (`Ajuda.astro`, com a saída rápida), a agenda (`Agenda.astro`) e a história (`src/pages/_historia.astro`). Se a ajuda voltar, mantenha a ordem: saída rápida e 190 primeiro, depois os serviços públicos, e só no fim o link para os contatos do MPM. Não crie formulário para relatos de violência.
+- A seção “Onde buscar ajuda” (`Ajuda.astro`, com a saída rápida) está na página, antes do contato, a pedido do MPM (dez. 2026). Mantenha a ordem: saída rápida e 190 primeiro, depois os serviços públicos, e só no fim o link para os contatos do MPM. Não crie formulário para relatos de violência.
+- Guardados sem publicar: a agenda (`Agenda.astro`) e a história (`src/pages/_historia.astro`).
+- Sem links `mailto:` na página (abriam o Outlook sem a pessoa pedir): use `CopiarEmail.astro` ou leve à seção `#contato`.
 - Na história, os anos com registro são cheios (`ano-grande`) e os sem registro, vazados (`ano-vazado`).
 - Fontes hospedadas no próprio site via Fontsource. Não use Google Fonts por CDN nem embeds de terceiros (YouTube, Google Agenda) sem consentimento.
 

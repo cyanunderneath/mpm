@@ -1,5 +1,4 @@
 ---
-import { emailCom } from '../config';
 import CopiarPix from './CopiarPix.astro';
 ---
 
@@ -19,12 +18,12 @@ import CopiarPix from './CopiarPix.astro';
         <a class="link mt-auto pt-5" href="#contato">Ver nossos contatos</a>
       </li>
       <li class="flex flex-col border-t-4 border-uva pt-5">
-        <h3 class="text-xl leading-snug font-bold text-uva">Pé na Escola</h3>
+        <h3 class="text-xl leading-snug font-bold text-uva">Conheça o Pé na Escola e peça uma palestra ao MPM</h3>
         <p class="mt-2">
-          <a class="link" href="#pe-na-escola">Conheça nossa atuação nas escolas</a> e entre em contato conosco para
+          <a class="link" href="#pe-na-escola">Conheça o projeto Pé na Escola</a> e entre em contato conosco para
           convidar o MPM a realizar uma palestra em sua escola.
         </p>
-        <a class="link mt-auto pt-5" href={emailCom('Convite para o projeto Pé na Escola')}>Convide o MPM para sua escola</a>
+        <a class="link mt-auto pt-5" href="#contato">Convide o MPM para sua escola</a>
       </li>
       <li class="flex flex-col border-t-4 border-uva pt-5">
         <h3 class="text-xl leading-snug font-bold text-uva">Proponha uma parceria</h3>
@@ -32,7 +31,7 @@ import CopiarPix from './CopiarPix.astro';
           Empresas, sindicatos e organizações podem somar com o MPM, por exemplo na capacitação e na elaboração de
           currículos.
         </p>
-        <a class="link mt-auto pt-5" href={emailCom('Proposta de parceria com o MPM')}>Escrever uma proposta</a>
+        <a class="link mt-auto pt-5" href="#contato">Escrever uma proposta</a>
       </li>
     </ul>
 

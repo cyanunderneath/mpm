@@ -6,8 +6,8 @@ import fotoColetiva from '../assets/mulheres-do-mpm.webp';
 const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', quality: 82 });
 ---
 
-<section id="inicio" class="reticula relative isolate overflow-hidden text-white">
-  <div class="moldura relative z-10 pt-12 sm:pt-16 lg:pt-20">
+<section id="inicio" class="abertura reticula relative isolate overflow-hidden text-white">
+  <div class="abertura-texto moldura relative z-10 pt-12 sm:pt-16 lg:pt-20">
     <h1>
       <span class="block font-sans text-lg font-bold tracking-normal sm:text-xl">Movimento Popular da Mulher</span>
       <span class="cartaz mt-4 block text-[clamp(3rem,10.5vw,5.6rem)]">Por um<br />feminismo<br />popular</span>
@@ -22,7 +22,7 @@ const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', qu
     </div>
   </div>
 
-  <figure class="foto-coletiva relative mt-8 lg:absolute lg:right-0 lg:bottom-0 lg:mt-0">
+  <figure class="foto-coletiva relative mt-8">
     <svg class="block h-auto w-full" viewBox="0 825 1080 525" role="img" aria-labelledby="foto-coletiva-titulo">
       <title id="foto-coletiva-titulo">
         Mulheres de várias idades do Movimento Popular da Mulher, sorrindo e segurando a bandeira do movimento
@@ -37,21 +37,41 @@ const foto = await getImage({ src: fotoColetiva, width: 1080, format: 'webp', qu
       <image href={foto.src} y="825" width="1080" height="525" clip-path="url(#contorno-coletivo)"></image>
     </svg>
   </figure>
-  <!-- Reserva a altura da foto no desktop, onde ela fica posicionada no canto. -->
-  <div aria-hidden="true" class="hidden lg:block lg:h-[clamp(4rem,9vw,7.5rem)]"></div>
 </section>
 <div aria-hidden="true" class="h-2.5 bg-[repeating-linear-gradient(125deg,var(--color-girassol)_0_12px,#f3ac39_12px_15px)]"></div>
 
 <style>
   /*
-   * No desktop, a foto fica no canto direito e começa depois da coluna de texto (a margem da moldura,
-   * mais 1.5rem de respiro, mais ~32rem do texto e dos botões). Assim os botões nunca cobrem ninguém.
-   * A borda esquerda é suavizada porque a foto não encosta na lateral da tela.
+   * A Laura, presidenta, fica na ponta esquerda da foto: nenhum texto ou botão pode encostar nela,
+   * e a foto não recebe degradê na borda (ele apagava o rosto dela).
+   * Abaixo de 80rem a foto vem inteira, de ponta a ponta, embaixo do texto (como no celular).
+   * Em telas largas, texto e foto ficam em colunas separadas, com respiro entre elas.
+   * Colunas: margem igual à da .moldura | texto (30rem) | respiro (4rem) | foto até a borda da tela.
    */
-  @media (min-width: 64rem) {
+  @media (min-width: 80rem) {
+    .abertura {
+      display: grid;
+      grid-template-columns: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem)) 30rem 4rem minmax(0, 1fr);
+      align-items: end;
+    }
+
+    .abertura-texto {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      max-width: none;
+      margin: 0;
+      padding-inline: 0;
+      padding-bottom: 5rem;
+    }
+
     .foto-coletiva {
-      width: min(1000px, calc(100% - max(0px, (100% - 72rem) / 2) - 34rem));
-      mask-image: linear-gradient(to right, transparent 0, #000 9%);
+      grid-column: 4;
+      grid-row: 1;
+      justify-self: end;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 0;
     }
   }
 </style>

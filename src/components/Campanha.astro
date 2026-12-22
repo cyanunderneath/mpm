@@ -46,15 +46,19 @@ import { fontes } from '../data/fontes';
         </li>
       </ul>
 
-      <div class="mt-9">
-        <a class="botao botao-principal border-girassol" href={site.instagram.mensagem}>Construa a campanha com a gente</a>
-      </div>
-
-      <div class="mt-10 flex flex-col gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-lg text-lilas">Quer entender a proposta em detalhes?</p>
-        <a class="botao shrink-0 border-white bg-transparent text-white hover:bg-white/10" href={fontes['campanha-apresentacao'].url}>
-          Leia a apresentação completa da campanha
-        </a>
+      <!-- Ação principal: o abaixo-assinado, em destaque. Ao lado, um convite discreto para construir a campanha. -->
+      <div class="mt-9 rounded-3xl bg-uva-clara p-6 ring-2 ring-girassol sm:p-7">
+        <p class="font-display text-2xl leading-tight font-extrabold sm:text-[1.75rem]">
+          Assine o abaixo-assinado pela Secretaria da Mulher em BH.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a class="botao botao-principal border-girassol px-7 text-lg" href={fontes['abaixo-assinado'].url}>
+            Assinar o abaixo-assinado
+          </a>
+          <a class="font-bold text-white underline underline-offset-4 hover:text-girassol" href={site.instagram.mensagem}>
+            Construa a campanha com a gente
+          </a>
+        </div>
       </div>
     </div>
   </div>

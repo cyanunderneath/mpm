@@ -44,7 +44,7 @@ export const site = {
   },
 } as const;
 
-/** Monta um link mailto com assunto já preenchido. */
+/** Monta um link mailto com assunto já preenchido. Fora da página inicial: o MPM pediu para não abrir o Outlook. */
 export function emailCom(assunto: string) {
   return `mailto:${site.email}?subject=${encodeURIComponent(assunto)}`;
 }

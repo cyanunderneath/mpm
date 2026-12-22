@@ -1,8 +1,9 @@
 ---
-import { emailCom, site } from '../config';
+import { site } from '../config';
 import { fontes } from '../data/fontes';
 
-const materiais = [fontes.cartilha, fontes.relatorios];
+// Os relatórios mensais ficam na área "Transparência", no fim da página (Rodape.astro).
+const materiais = [fontes.cartilha];
 ---
 
 <section id="projetos" class="moldura py-16 sm:py-24" aria-labelledby="projetos-titulo">
@@ -25,8 +26,9 @@ const materiais = [fontes.cartilha, fontes.relatorios];
         Oficinas e palestras com foco na comunidade escolar, para que meninas e jovens cresçam em escolas mais seguras e
         sem machismo.
       </p>
+      <!-- Sem link "mailto:": ele abria o Outlook sem a pessoa pedir. O botão leva aos contatos do MPM. -->
       <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-6">
-        <a class="botao botao-escuro" href={emailCom('Convite para o projeto Pé na Escola')}>Convide o MPM para sua escola</a>
+        <a class="botao botao-escuro" href="#contato">Convide o MPM para sua escola</a>
         <span class="text-[0.95rem] [overflow-wrap:anywhere]">ou escreva para {site.email}</span>
       </div>
     </article>

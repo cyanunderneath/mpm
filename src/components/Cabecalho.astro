@@ -12,6 +12,7 @@ const itens = [
   { href: `${base}#eixos`, texto: 'Eixos de atuação' },
   { href: `${base}#campanha`, texto: 'Campanha' },
   { href: `${base}#participe`, texto: 'Participe' },
+  { href: `${base}#ajuda`, texto: 'Buscar ajuda' },
   { href: `${base}#contato`, texto: 'Contato' },
 ];
 
@@ -22,7 +23,7 @@ const totalPendencias = Object.keys(pendencias).length;
   site.modoRevisao && (
     <div class="bg-girassol text-tinta">
       <p class="moldura py-2 text-sm leading-snug">
-        <strong>Site em revisão pelo MPM.</strong> Há {totalPendencias} pontos a confirmar.{' '}
+        <strong>Site em revisão pelo MPM.</strong> {totalPendencias === 1 ? 'Há 1 ponto a confirmar.' : `Há ${totalPendencias} pontos a confirmar.`}{' '}
         <a class="font-bold underline" href={`${base}#revisao`}>
           Ver a lista
         </a>

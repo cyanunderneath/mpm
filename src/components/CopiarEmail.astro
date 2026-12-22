@@ -1,0 +1,48 @@
+---
+/**
+ * E-mail do MPM visível, com botão de copiar.
+ * Sem link "mailto:", a pedido do MPM: ele abria o Outlook (ou outro programa de e-mail) sem a pessoa pedir.
+ * O botão só aparece se o navegador permitir copiar; sem ele, o e-mail continua visível para copiar à mão.
+ */
+import { Copy } from '@lucide/astro';
+import { site } from '../config';
+
+interface Props {
+  class?: string;
+  /** Classes do texto do e-mail. */
+  classeEmail?: string;
+}
+
+const { class: classe, classeEmail = 'font-bold text-uva' } = Astro.props;
+const id = `email-${Math.random().toString(36).slice(2, 8)}`;
+// Quebra o e-mail antes do @ quando não couber na linha.
+const [usuario, dominio] = site.email.split('@');
+---
+
+<div class:list={['copiar-email-bloco', classe]}>
+  <p class:list={['[overflow-wrap:anywhere]', classeEmail]} id={id}>{usuario}<wbr />@{dominio}</p>
+  <button type="button" class="copiar-email botao botao-escuro mt-3 hidden" data-email={site.email} aria-describedby={id}>
+    <Copy size={18} aria-hidden="true" />
+    <span>Copiar e-mail</span>
+  </button>
+  <p class="aviso-email mt-2 text-sm font-bold text-uva" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+  if (navigator.clipboard) {
+    for (const bloco of document.querySelectorAll<HTMLElement>('.copiar-email-bloco')) {
+      const botao = bloco.querySelector<HTMLButtonElement>('.copiar-email');
+      const aviso = bloco.querySelector<HTMLElement>('.aviso-email');
+      if (!botao) continue;
+      botao.classList.remove('hidden');
+      botao.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(botao.dataset.email ?? '');
+          if (aviso) aviso.textContent = 'E-mail copiado. Cole no seu programa de e-mail.';
+        } catch {
+          if (aviso) aviso.textContent = 'Não deu para copiar automaticamente. Selecione o e-mail acima e copie.';
+        }
+      });
+    }
+  }
+</script>

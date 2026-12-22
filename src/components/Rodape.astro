@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-mpm.png';
-import { emailCom } from '../config';
+import { fontes } from '../data/fontes';
 ---
 
 <footer class="bg-uva py-12 text-white">
-  <div class="moldura flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+  <div class="moldura grid gap-10 md:grid-cols-[1fr_1fr] md:items-start">
     <div>
       <div class="flex items-center gap-3">
         <Image src={logo} alt="" width={56} height={56} class="size-14 rounded-full" />
@@ -15,15 +15,23 @@ import { emailCom } from '../config';
       <p class="mt-1 text-lilas">Há mais de 40 anos na luta. Por um feminismo popular.</p>
     </div>
 
-    <div class="space-y-3 md:text-right">
-      <p>
-        <a class="underline hover:text-lilas" href={emailCom('Solicitação de documentos institucionais do MPM')}>
-          Pedir estatuto ou prestação de contas
-        </a>
-      </p>
-      <p>
+    <!-- Transparência: os relatórios mensais ficam aqui, no fim da página, a pedido do MPM. -->
+    <section id="transparencia" aria-labelledby="transparencia-titulo" class="border-t border-white/25 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-10">
+      <h2 id="transparencia-titulo" class="text-2xl font-bold">Transparência</h2>
+      <ul class="mt-4 space-y-3">
+        <li>
+          <a class="font-bold underline underline-offset-4 hover:text-girassol" href={fontes.relatorios.url}>
+            {fontes.relatorios.nome}
+          </a>
+          <p class="mt-0.5 text-[0.95rem] text-lilas">O que o MPM fez a cada mês.</p>
+        </li>
+        <li>
+          <a class="underline underline-offset-4 hover:text-girassol" href="#contato">Pedir estatuto ou prestação de contas</a>
+        </li>
+      </ul>
+      <p class="mt-6">
         <a class="font-bold underline hover:text-lilas" href="#principal">Voltar ao topo da página</a>
       </p>
-    </div>
+    </section>
   </div>
 </footer>

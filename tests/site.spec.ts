@@ -46,24 +46,84 @@ test.describe('cabeçalho no desktop', () => {
   });
 });
 
-// O MPM pediu que os botões da abertura não cubram ninguém na foto coletiva.
-for (const largura of [1024, 1280, 1366, 1440, 1536, 1920]) {
-  test(`na abertura, os botões não ficam sobre a foto em ${largura} px`, async ({ page }) => {
+// O MPM pediu que os botões da abertura não cubram nem encostem em ninguém na foto coletiva
+// (a Laura, presidenta, fica na ponta esquerda). Ou a foto vem toda abaixo do texto, ou começa
+// pelo menos 48 px à direita dele.
+for (const largura of [375, 768, 1024, 1100, 1280, 1366, 1440, 1536, 1920]) {
+  test(`na abertura, o texto e os botões ficam longe da foto em ${largura} px`, async ({ page }) => {
     await page.setViewportSize({ width: largura, height: 900 });
     await page.goto('./');
     const medidas = await page.evaluate(() => {
-      const botoes = [...document.querySelectorAll('#inicio .botao')].map((b) => b.getBoundingClientRect());
+      const caixas = [...document.querySelectorAll('#inicio :is(h1, p, .botao)')].map((b) => b.getBoundingClientRect());
       const foto = document.querySelector('.foto-coletiva')!.getBoundingClientRect();
-      return { direitaBotoes: Math.max(...botoes.map((b) => b.right)), esquerdaFoto: foto.left };
+      return {
+        direitaTexto: Math.max(...caixas.map((b) => b.right)),
+        baseTexto: Math.max(...caixas.map((b) => b.bottom)),
+        foto: { left: foto.left, top: foto.top },
+      };
     });
-    expect(medidas.direitaBotoes).toBeLessThanOrEqual(medidas.esquerdaFoto);
+    const fotoAbaixo = medidas.foto.top >= medidas.baseTexto;
+    const fotoAoLado = medidas.foto.left - medidas.direitaTexto >= 48;
+    expect(fotoAbaixo || fotoAoLado).toBe(true);
   });
 }
 
 test('mostra as seções da página na ordem combinada com o MPM', async ({ page }) => {
   await page.goto('./');
   const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((el) => el.id));
-  expect(ids).toEqual(['inicio', 'quem-somos', 'eixos', 'campanha', 'projetos', 'participe', 'contato']);
+  expect(ids).toEqual(['inicio', 'quem-somos', 'eixos', 'campanha', 'projetos', 'participe', 'ajuda', 'contato']);
+});
+
+test('a campanha destaca o abaixo-assinado e não traz a apresentação completa', async ({ page }) => {
+  await page.goto('./');
+  const campanha = page.locator('#campanha');
+  await expect(campanha.getByRole('link', { name: 'Assinar o abaixo-assinado' })).toHaveAttribute(
+    'href',
+    'https://c.org/BpyVSxsxGp',
+  );
+  await expect(campanha).not.toContainText('apresentação completa');
+});
+
+test('relatórios mensais ficam na área de transparência, no fim da página', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('#projetos')).not.toContainText('Relatórios');
+  await expect(page.locator('#transparencia').getByRole('link', { name: 'Relatórios mensais de atividades' })).toBeVisible();
+});
+
+test('nenhum link da página abre o programa de e-mail (mailto)', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+});
+
+test('saída rápida troca a página sem deixar o site no histórico', async ({ page }) => {
+  await page.route('https://www.google.com/**', (rota) =>
+    rota.fulfill({ contentType: 'text/html', body: '<title>Previsão do tempo</title>' }),
+  );
+  await page.goto('./');
+  const historicoAntes = await page.evaluate(() => history.length);
+  await page.getByRole('link', { name: 'Sair rápido desta página' }).click();
+  await page.waitForURL(/google\.com/);
+  expect(await page.evaluate(() => history.length)).toBe(historicoAntes);
+});
+
+test('saída rápida também funciona com Shift três vezes', async ({ page }) => {
+  await page.route('https://www.google.com/**', (rota) =>
+    rota.fulfill({ contentType: 'text/html', body: '<title>Previsão do tempo</title>' }),
+  );
+  await page.goto('./');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Shift');
+  await page.waitForURL(/google\.com/);
+});
+
+test('a ajuda mostra o 190 antes dos outros serviços e nomeia as instituições', async ({ page }) => {
+  await page.goto('./');
+  const ajuda = page.locator('#ajuda');
+  const textos = await ajuda.locator('h3').allTextContents();
+  expect(textos[0]).toBe('Emergência ou risco imediato');
+  await expect(ajuda.getByRole('link', { name: 'Ligar 190' })).toBeVisible();
+  await expect(ajuda.getByRole('link', { name: 'De acordo com a Prefeitura de Belo Horizonte' })).toBeVisible();
+  await expect(ajuda.getByRole('link', { name: 'Canal de denúncias da Polícia Civil de Minas Gerais' })).toBeVisible();
+  await expect(ajuda.getByRole('link', { name: 'veja nossos contatos' })).toHaveAttribute('href', '#contato');
 });
 
 test('mostra os quatro eixos de atuação publicados pelo MPM', async ({ page }) => {
@@ -125,7 +185,7 @@ for (const botao of ['Copiar chave Pix', 'Copiar chave Pix do MPM']) {
 test('a seção de contato traz e-mail, Instagram e WhatsApp', async ({ page }) => {
   await page.goto('./');
   const contato = page.locator('#contato');
-  await expect(contato.locator('a[href="mailto:movimentopopulardamulher@gmail.com"]')).toBeVisible();
+  await expect(contato.getByText('movimentopopulardamulher@gmail.com')).toBeVisible();
   await expect(contato.locator('a[href="https://www.instagram.com/mpm_bh/"]')).toBeVisible();
   await expect(contato.locator('a[href="https://wa.me/5531997206963"]')).toBeVisible();
 });

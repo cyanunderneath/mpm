@@ -41,7 +41,7 @@ export const canais: Canal[] = [
     destaque: 'Disque 181',
     texto: 'O Disque Denúncia Unificado recebe informações para investigação, 24 horas por dia, sem precisar se identificar.',
     telefones: [{ numero: '181', exibicao: 'Ligar 181' }],
-    instituicao: { texto: 'Segundo a Polícia Civil de Minas Gerais', fonte: 'pcmg' },
+    instituicao: { texto: 'Canal de denúncias da Polícia Civil de Minas Gerais', fonte: 'pcmg' },
   },
   {
     titulo: 'Acompanhamento em Belo Horizonte',

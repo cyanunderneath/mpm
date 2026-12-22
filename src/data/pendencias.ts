@@ -15,21 +15,11 @@ export type Pendencia = {
 };
 
 export const pendencias = {
-  curriculos: {
-    secao: 'Eixos de atuação',
-    ancora: 'eixos',
-    texto: 'Banco de currículos: qual a situação atual da iniciativa? O texto segue a publicação dos eixos no Instagram.',
-  },
   logo: {
     secao: 'Imagens',
     ancora: 'inicio',
-    texto: 'Arquivo do logo em alta resolução (SVG ou PNG grande). O site usa uma versão pequena tirada do modelo anterior.',
-  },
-  'nome-oficial': {
-    secao: 'Contato',
-    ancora: 'contato',
     texto:
-      'A ata registrada traz o nome Movimento Emancipacionista Popular da Mulher (nome fantasia MPM). O site deve mencionar esse nome, por exemplo no rodapé?',
+      'Arquivo do logo em alta resolução (SVG ou PNG grande). O site usa uma versão pequena (160 px), tirada do modelo anterior; a foto do perfil no Instagram é ainda menor (150 px).',
   },
 } satisfies Record<string, Pendencia>;
 
