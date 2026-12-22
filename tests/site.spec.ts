@@ -211,6 +211,79 @@ test('links internos levam a seções que existem', async ({ page, request }) =>
   expect([...new Set(faltando)]).toEqual([]);
 });
 
+// Acessibilidade pelas regras brasileiras: ABNT NBR 17225:2025 (conformidade regular = WCAG 2.2 AA),
+// eMAG 3.1 (barra de acessibilidade, atalhos, alto contraste, página de acessibilidade)
+// e Lei Brasileira de Inclusão, art. 63 (símbolo de acessibilidade em destaque).
+const regrasAA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+for (const tela of telas) {
+  test(`a página de acessibilidade passa na checagem automática no ${tela.nome}`, async ({ page }) => {
+    await page.setViewportSize(tela.viewport);
+    await page.goto('./acessibilidade/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Acessibilidade');
+    const resultado = await new AxeBuilder({ page }).withTags(regrasAA).analyze();
+    expect(resultado.violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+  });
+}
+
+test('a barra de acessibilidade traz os atalhos do eMAG e o símbolo com link para a página', async ({ page }) => {
+  await page.goto('./');
+  const atalhos = page.getByRole('list', { name: 'Atalhos de teclado: ir para' });
+  await expect(atalhos.getByRole('link', { name: 'Conteúdo [1]' })).toHaveAttribute('accesskey', '1');
+  await expect(atalhos.getByRole('link', { name: 'Menu [2]' })).toHaveAttribute('accesskey', '2');
+  await expect(atalhos.getByRole('link', { name: 'Rodapé [4]' })).toHaveAttribute('accesskey', '4');
+  for (const id of ['principal', 'menu', 'rodape']) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  const link = page.getByRole('link', { name: 'Acessibilidade', exact: true });
+  await expect(link.locator('svg')).toHaveCount(1);
+  await link.click();
+  await expect(page).toHaveURL(/acessibilidade\/$/);
+});
+
+test('o alto contraste chega a 7:1, fica guardado e desliga no mesmo botão', async ({ page }) => {
+  await page.goto('./');
+  const botao = page.getByRole('button', { name: 'Alto contraste' });
+  await botao.click();
+  await expect(botao).toHaveAttribute('aria-pressed', 'true');
+  const resultado = await new AxeBuilder({ page }).withRules(['color-contrast-enhanced']).analyze();
+  expect(resultado.violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')))).toEqual([]);
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/alto-contraste/);
+  await page.getByRole('button', { name: 'Alto contraste' }).click();
+  await expect(page.locator('html')).not.toHaveClass(/alto-contraste/);
+});
+
+test('em 320 px (zoom de 400%) o conteúdo se reorganiza sem rolagem horizontal', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const caminho of ['./', './acessibilidade/']) {
+    await page.goto(caminho);
+    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(sobra, caminho).toBeLessThanOrEqual(0);
+  }
+});
+
+test('o cabeçalho fixo não esconde o item em foco ao navegar pelo teclado', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('./');
+  const escondidos: string[] = [];
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press('Tab');
+    const situacao = await page.evaluate(() => {
+      const foco = document.activeElement as HTMLElement | null;
+      if (!foco || foco === document.body) return null;
+      const caixa = foco.getBoundingClientRect();
+      const cabecalho = document.getElementById('menu')!.getBoundingClientRect();
+      const dentroDoCabecalho = foco.closest('#menu') !== null;
+      // Escondido: o cabeçalho está grudado no topo e cobre o item inteiro.
+      const grudado = cabecalho.top <= 0;
+      const coberto = caixa.top >= cabecalho.top && caixa.bottom <= cabecalho.bottom;
+      return { texto: (foco.textContent ?? '').trim().slice(0, 40), escondido: !dentroDoCabecalho && grudado && coberto };
+    });
+    if (situacao?.escondido) escondidos.push(situacao.texto);
+  }
+  expect(escondidos).toEqual([]);
+});
+
 test('página não encontrada leva de volta ao início', async ({ page }) => {
   await page.goto('./pagina-que-nao-existe');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página não encontrada');

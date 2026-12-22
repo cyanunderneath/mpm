@@ -22,6 +22,8 @@ permissions:
 
 env:
   BRANCH_NOVA: nova-versao
+  # Endereço da conta que publica, para links e prévias (WhatsApp etc.) apontarem para o lugar certo.
+  SITE_URL: https://${{ github.repository_owner }}.github.io
 
 jobs:
   testes:

@@ -10,11 +10,16 @@ export const site = {
     'Movimento de mulheres que luta pela garantia dos direitos de meninas e mulheres em Belo Horizonte e região metropolitana. Há mais de 40 anos por um feminismo popular.',
 
   /**
-   * Modo revisão: mostra as marcações "A confirmar", a faixa de aviso no topo e a lista
-   * de pendências no fim da página. Também pede aos buscadores para não indexar o site.
-   * Mude para `false` quando o MPM aprovar todo o conteúdo.
+   * Modo revisão: mostra a faixa de aviso no topo e a lista de pendências no fim da página.
+   * Desligado em dez. 2026, a pedido do MPM, para o protótipo ser enviado sem a parte de revisão.
    */
-  modoRevisao: true,
+  modoRevisao: false,
+
+  /**
+   * Pede aos buscadores (Google etc.) para não mostrar o site. Ligado enquanto o site for protótipo;
+   * mude para `false` quando ele for publicado de verdade.
+   */
+  naoIndexar: true,
 
   /**
    * Mostra as caixas "A confirmar" no meio do texto. Desligado a pedido do MPM, para a página

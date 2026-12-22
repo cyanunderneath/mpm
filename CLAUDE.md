@@ -22,12 +22,19 @@ O site é **uma página só**. Páginas extras (“saiba mais”) podem existir,
 
 - Cores e fontes estão em `src/styles/global.css` (`@theme`). Não crie cores fora dessa paleta.
 - O título de cartaz (`.cartaz`) é o elemento de destaque. Use com moderação: hoje só na abertura e no bloco “Contribua”.
-- Poucos ícones: só onde indicam uma ação (ligar, copiar, sair, menu). Nas listas, use o traço girassol (`.lista-traco`); para rótulos curtos, `.rotulo`; para grifar poucas palavras, `.grifo`.
+- Poucos ícones: só onde indicam uma ação (ligar, copiar, sair, menu, alto contraste). Exceção: o símbolo de acessibilidade na barra do topo, exigido pela Lei Brasileira de Inclusão (art. 63, § 1º). Nas listas, use o traço girassol (`.lista-traco`); para rótulos curtos, `.rotulo`; para grifar poucas palavras, `.grifo`.
 - A seção “Onde buscar ajuda” (`Ajuda.astro`, com a saída rápida) está na página, antes do contato, a pedido do MPM (dez. 2026). Mantenha a ordem: saída rápida e 190 primeiro, depois os serviços públicos, e só no fim o link para os contatos do MPM. Não crie formulário para relatos de violência.
 - Guardados sem publicar: a agenda (`Agenda.astro`) e a história (`src/pages/_historia.astro`).
 - Sem links `mailto:` na página (abriam o Outlook sem a pessoa pedir): use `CopiarEmail.astro` ou leve à seção `#contato`.
 - Na história, os anos com registro são cheios (`ano-grande`) e os sem registro, vazados (`ano-vazado`).
 - Fontes hospedadas no próprio site via Fontsource. Não use Google Fonts por CDN nem embeds de terceiros (YouTube, Google Agenda) sem consentimento.
+
+## Regras brasileiras primeiro
+
+- Em acessibilidade, privacidade e segurança, a base são as regras brasileiras: Lei Brasileira de Inclusão (art. 63), ABNT NBR 17225:2025 (conformidade regular = WCAG 2.2 AA), eMAG 3.1, LGPD e guias da ANPD. Exemplos de fora (GOV.UK, WCAG, NNEDV) entram como complemento.
+- A barra de acessibilidade (`BarraAcessibilidade.astro`) segue o eMAG: atalhos 1 conteúdo, 2 menu, 4 rodapé (o 3 é da busca, que o site não tem), alto contraste de 7:1 e link para a página `/acessibilidade/`. Mantenha os ids `principal`, `menu` e `rodape` em todas as páginas.
+- Ao mudar atalhos, recursos ou testes de acessibilidade, atualize `src/pages/acessibilidade.astro`.
+- O site não usa cookies nem rastreadores; por isso não tem aviso de cookies. Se algum dia usar, siga o guia de cookies da ANPD.
 
 ## Qualidade
 
@@ -40,5 +47,5 @@ O site é **uma página só**. Páginas extras (“saiba mais”) podem existir,
 
 - Contatos, Pix, modo revisão: `src/config.ts`
 - Eixos: `src/data/eixos.ts` · Diretoria: `src/data/diretoria.ts` · Ajuda: `src/data/ajuda.ts` · História guardada: `src/data/trajetoria.ts`
-- Páginas: `src/pages/` (início e 404; `_historia.astro` não é publicada)
+- Páginas: `src/pages/` (início, acessibilidade e 404; `_historia.astro` não é publicada)
 - Fontes: `src/data/fontes.ts` · Pendências: `src/data/pendencias.ts`

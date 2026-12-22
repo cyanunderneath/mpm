@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import rubik from '@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2?url';
 import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import { site } from '../config';
+import BarraAcessibilidade from '../components/BarraAcessibilidade.astro';
 import fotoColetiva from '../assets/mulheres-do-mpm.webp';
 
 interface Props {
@@ -38,11 +39,15 @@ const organizacao = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.replace('no-js', 'js');
+      // Alto contraste escolhido na barra de acessibilidade, aplicado antes de a página aparecer.
+      try {
+        if (localStorage.getItem('mpm-contraste') === 'alto') document.documentElement.classList.add('alto-contraste');
+      } catch {}
     </script>
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonica.href} />
-    {site.modoRevisao && <meta name="robots" content="noindex, nofollow" />}
+    {site.naoIndexar && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#aa4fa0" />
     <link rel="icon" type="image/png" href={`${base}favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
@@ -63,12 +68,7 @@ const organizacao = {
     <script type="application/ld+json" set:html={JSON.stringify(organizacao)} />
   </head>
   <body class="min-h-dvh antialiased">
-    <a
-      href="#principal"
-      class="sr-only z-50 rounded-lg bg-white px-4 py-2 font-bold text-uva focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-    >
-      Pular para o conteúdo
-    </a>
+    <BarraAcessibilidade />
     <slot />
   </body>
 </html>

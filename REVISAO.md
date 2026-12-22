@@ -60,6 +60,22 @@ A pasta dos **relatórios mensais** no Google Drive estava compartilhada como �
 - **Fontes tipográficas hospedadas no próprio site** (sem Google Fonts), pelo mesmo motivo.
 - **Foto da militante** estava espelhada no material original (a frase da camiseta aparecia invertida). O site mostra a foto desespelhada.
 
+## Antes de publicar de verdade
+
+Combinado com o MPM em dez. 2026: o protótipo vai primeiro para a aprovação da presidenta; estas melhorias ficam para o final.
+
+1. **Aviso de privacidade curto no rodapé** (LGPD, art. 6º, VI, e art. 9º): o site não coleta dados nem usa cookies; o GitHub, que hospeda o site, registra as visitas; WhatsApp, Instagram e o abaixo-assinado têm regras próprias; o alto contraste fica guardado só no navegador.
+2. **Rastro digital em “Onde buscar ajuda”:** explicar que a saída rápida não apaga o histórico, como usar a navegação anônima e apagar só as entradas do site (referências: Women's Aid, NNEDV).
+3. **Saída rápida no padrão do GOV.UK:** link escondido logo no topo para leitores de tela e camada que cobre a tela no clique.
+4. **sitemap.xml e robots.txt**, quando o site puder aparecer no Google.
+5. **Estilo de impressão** para a lista de serviços públicos.
+6. **Fotos sem localização (EXIF)** antes de publicar.
+7. **Ligar a busca:** mudar `naoIndexar` para `false` em `src/config.ts`.
+
+## Acessibilidade (dez. 2026)
+
+Seguindo as regras brasileiras: barra de acessibilidade do eMAG (atalhos 1, 2 e 4, alto contraste de 7:1 e link para a página de acessibilidade), símbolo de acessibilidade em destaque (Lei Brasileira de Inclusão, art. 63, § 1º) e página `/acessibilidade/`. Testes novos: página de acessibilidade no celular e no desktop, contraste de 7:1 com o alto contraste ligado, tela de 320 px (zoom de 400%) sem rolagem lateral e foco nunca escondido pelo cabeçalho fixo (ABNT NBR 17225, itens 5.1.3 e 5.12). Falta teste com pessoas que usam leitor de tela.
+
 ## Guardado para depois
 
 ### Ideia para o futuro: correntes teóricas

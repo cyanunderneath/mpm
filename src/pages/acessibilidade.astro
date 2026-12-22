@@ -1,0 +1,127 @@
+---
+/**
+ * Página de acessibilidade (eMAG 3.1, cap. 4.5): recursos do site, normas seguidas e como foi testado.
+ * Ligada pela barra de acessibilidade no topo de todas as páginas.
+ * Ao mudar atalhos ou testes, atualize esta página.
+ */
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { fontes } from '../data/fontes';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const atalhos = [
+  { tecla: '1', destino: 'Ir para o conteúdo' },
+  { tecla: '2', destino: 'Ir para o menu' },
+  { tecla: '4', destino: 'Ir para o rodapé' },
+];
+---
+
+<Base
+  titulo="Acessibilidade | Movimento Popular da Mulher"
+  descricao="Recursos de acessibilidade do site do Movimento Popular da Mulher: atalhos de teclado, alto contraste e as normas que seguimos."
+>
+  <Cabecalho />
+  <main id="principal" class="py-14 sm:py-20">
+    <div class="moldura max-w-3xl">
+      <h1 class="text-4xl font-extrabold tracking-tight text-uva sm:text-5xl">Acessibilidade</h1>
+      <p class="mt-5 text-lg">
+        Queremos que todas as meninas e mulheres consigam usar este site, inclusive pessoas com deficiência e quem
+        navega pelo celular, só pelo teclado ou com leitor de tela.
+      </p>
+
+      <section class="mt-12" aria-labelledby="atalhos-titulo">
+        <h2 id="atalhos-titulo" class="text-2xl font-bold text-uva sm:text-3xl">Atalhos de teclado</h2>
+        <p class="mt-3">Os atalhos também aparecem na barra do topo de todas as páginas.</p>
+        <table class="mt-5 w-full border-y border-linha text-left">
+          <caption class="sr-only">Atalhos de teclado do site</caption>
+          <thead>
+            <tr class="border-b border-linha">
+              <th scope="col" class="py-2 pr-4">Número</th>
+              <th scope="col" class="py-2">O que faz</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              atalhos.map((atalho) => (
+                <tr class="border-b border-linha last:border-b-0">
+                  <td class="py-2 pr-4 font-bold">{atalho.tecla}</td>
+                  <td class="py-2">{atalho.destino}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="mt-4">Como usar, conforme o navegador:</p>
+        <ul class="lista-traco mt-2 space-y-1">
+          <li>Chrome e Edge, no Windows: <kbd>Alt</kbd> + número</li>
+          <li>Firefox, no Windows: <kbd>Alt</kbd> + <kbd>Shift</kbd> + número</li>
+          <li>Safari e Chrome, no Mac: <kbd>Control</kbd> + <kbd>Option</kbd> + número</li>
+        </ul>
+        <p class="mt-4">
+          Na página inicial, apertar <kbd>Shift</kbd> três vezes aciona a saída rápida, que troca o site por uma busca
+          sobre a previsão do tempo.
+        </p>
+      </section>
+
+      <section class="mt-12" aria-labelledby="contraste-titulo">
+        <h2 id="contraste-titulo" class="text-2xl font-bold text-uva sm:text-3xl">Alto contraste</h2>
+        <p class="mt-3">
+          O botão “Alto contraste”, no topo da página, deixa o site em preto, branco e amarelo, para facilitar a leitura.
+          A escolha fica guardada só neste navegador, sem cookie. Para voltar às cores normais, aperte o botão de novo.
+        </p>
+      </section>
+
+      <section class="mt-12" aria-labelledby="recursos-titulo">
+        <h2 id="recursos-titulo" class="text-2xl font-bold text-uva sm:text-3xl">Outros cuidados</h2>
+        <ul class="lista-traco mt-4 space-y-2">
+          <li>Dá para aumentar o texto com o zoom do navegador (<kbd>Ctrl</kbd> e <kbd>+</kbd>) sem perder conteúdo.</li>
+          <li>Todo o site funciona pelo teclado, e o item em foco fica destacado.</li>
+          <li>As fotos têm descrição para leitores de tela.</li>
+          <li>Os botões dizem o que acontece, como “Copiar chave Pix”.</li>
+          <li>Se o aparelho estiver configurado para reduzir movimento, o site não faz animações.</li>
+        </ul>
+      </section>
+
+      <section class="mt-12" aria-labelledby="normas-titulo">
+        <h2 id="normas-titulo" class="text-2xl font-bold text-uva sm:text-3xl">Normas que seguimos</h2>
+        <ul class="lista-traco mt-4 space-y-3">
+          <li>
+            A <a class="link" href={fontes.lbi.url}>Lei Brasileira de Inclusão</a> garante a acessibilidade nos sites
+            da internet.
+          </li>
+          <li>
+            Buscamos atender à norma ABNT NBR 17225:2025, de acessibilidade em conteúdo web, no nível de conformidade
+            regular, que equivale ao nível AA das Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.2).
+            <a class="link" href={fontes['nbr-17225'].url}>Saiba o que é a norma no Governo Digital</a>.
+          </li>
+          <li>
+            A barra de acessibilidade, os atalhos e o alto contraste seguem o
+            <a class="link" href={fontes.emag.url}>Modelo de Acessibilidade em Governo Eletrônico (eMAG)</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-12" aria-labelledby="testes-titulo">
+        <h2 id="testes-titulo" class="text-2xl font-bold text-uva sm:text-3xl">Como testamos</h2>
+        <p class="mt-3">
+          A cada mudança, o site passa por testes automáticos de acessibilidade no celular e no computador, inclusive com
+          o alto contraste ligado, e por testes de navegação pelo teclado. Testes automáticos não encontram todas as
+          barreiras: ainda queremos fazer testes com pessoas com deficiência que usam leitor de tela.
+        </p>
+      </section>
+
+      <section class="mt-12 rounded-3xl bg-lilas-claro p-6 ring-1 ring-linha sm:p-8" aria-labelledby="barreira-titulo">
+        <h2 id="barreira-titulo" class="text-2xl font-bold text-uva">Encontrou alguma barreira?</h2>
+        <p class="mt-3">
+          Conte para a gente o que aconteceu e em qual parte do site. Vamos corrigir.
+        </p>
+        <a class="botao botao-escuro mt-5" href={`${base}#contato`}>Ver os contatos do MPM</a>
+      </section>
+
+      <p class="mt-10 text-sm">Página atualizada em dezembro de 2026.</p>
+    </div>
+  </main>
+  <Rodape />
+</Base>

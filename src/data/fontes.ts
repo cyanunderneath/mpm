@@ -176,6 +176,24 @@ export const fontes = {
     nome: 'Polícia Civil de Minas Gerais, telefones de contato',
     url: 'https://policiacivil.mg.gov.br/pagina/telefones-de-contato',
   },
+
+  // Normas de acessibilidade (página Acessibilidade)
+  lbi: {
+    tipo: 'externa',
+    nome: 'Lei Brasileira de Inclusão (Lei 13.146/2015), art. 63',
+    url: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm',
+  },
+  'nbr-17225': {
+    tipo: 'externa',
+    nome: 'Governo Digital, “Nova norma ABNT para sistemas web amplia inclusão digital de pessoas com deficiência”',
+    data: '12 mar. 2025',
+    url: 'https://www.gov.br/governodigital/pt-br/noticias/nova-norma-abnt-para-sistemas-web-amplia-inclusao-digital-de-pessoas-com-deficiencia',
+  },
+  emag: {
+    tipo: 'externa',
+    nome: 'Governo Digital, Modelo de Acessibilidade em Governo Eletrônico (eMAG)',
+    url: 'https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/acessibilidade-digital/modelo-de-acessibilidade',
+  },
 } satisfies Record<string, Fonte>;
 
 export type FonteId = keyof typeof fontes;

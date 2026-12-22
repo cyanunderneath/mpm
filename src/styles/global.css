@@ -24,6 +24,33 @@
   --color-linha: #e2c6dc;
 }
 
+/*
+ * Alto contraste (eMAG 3.1, cap. 4.2): contraste mínimo de 7:1 entre texto e fundo.
+ * Os tons escuros viram preto, os claros viram branco e o girassol vira amarelo puro.
+ * Ligado pelo botão da barra de acessibilidade.
+ */
+html.alto-contraste {
+  --color-uva: #000;
+  --color-uva-clara: #000;
+  --color-orquidea: #000;
+  --color-orquidea-escura: #000;
+  --color-tinta: #000;
+  --color-lilas: #fff;
+  --color-lilas-claro: #fff;
+  --color-papel: #fff;
+  --color-linha: #000;
+  --color-girassol: #ff0;
+}
+
+html.alto-contraste .reticula {
+  background-image: none;
+}
+
+html.alto-contraste .botao-principal:hover {
+  background: #ff0;
+  text-decoration: underline;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

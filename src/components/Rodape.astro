@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-mpm.png';
 import { fontes } from '../data/fontes';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<footer class="bg-uva py-12 text-white">
+<footer id="rodape" class="bg-uva py-12 text-white">
   <div class="moldura grid gap-10 md:grid-cols-[1fr_1fr] md:items-start">
     <div>
       <div class="flex items-center gap-3">
@@ -26,7 +28,7 @@ import { fontes } from '../data/fontes';
           <p class="mt-0.5 text-[0.95rem] text-lilas">O que o MPM fez a cada mês.</p>
         </li>
         <li>
-          <a class="underline underline-offset-4 hover:text-girassol" href="#contato">Pedir estatuto ou prestação de contas</a>
+          <a class="underline underline-offset-4 hover:text-girassol" href={`${base}#contato`}>Pedir estatuto ou prestação de contas</a>
         </li>
       </ul>
       <p class="mt-6">
